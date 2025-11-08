@@ -25,7 +25,19 @@ const Landing = () => {
   const { sections_info: sections = [], header_id, footer_id } = data;
 
   const updatedTheme = customTheme(data.color_palettes[0]);
+  if (data.browser_tab_title) {
+      document.title = data.browser_tab_title;
+    }
 
+  if (data.browser_tab_icon) {
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
+      }
+      link.href = data.browser_tab_icon;
+  }
   return (
     <div className="w-screen flex flex-col justify-center items-center overflow-x-hidden">
       <ThemeProvider theme={updatedTheme}>
